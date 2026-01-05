@@ -1,28 +1,11 @@
-import { z } from 'zod';
-import { insertInquirySchema, inquiries } from './schema';
-
-export const errorSchemas = {
-  validation: z.object({
-    message: z.string(),
-    field: z.string().optional(),
-  }),
-  internal: z.object({
-    message: z.string(),
-  }),
-};
-
 export const api = {
   contact: {
     submit: {
       method: 'POST' as const,
       path: '/api/contact',
-      input: insertInquirySchema,
-      responses: {
-        201: z.custom<typeof inquiries.$inferSelect>(),
-        400: errorSchemas.validation,
-      },
-    },
-  },
+      // Mock endpoint for frontend-only
+    }
+  }
 };
 
 export function buildUrl(path: string, params?: Record<string, string | number>): string {
