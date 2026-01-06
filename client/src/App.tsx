@@ -6,13 +6,10 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import Home from "@/pages/Home";
+import About from "@/pages/About";
+import Services from "@/pages/Services";
+import Contact from "@/pages/Contact";
 import NotFound from "@/pages/not-found";
-
-// Placeholder pages for routing structure
-const About = () => <div className="pt-32 pb-20 container-custom text-center"><h1 className="text-4xl font-bold mb-4">About Us</h1><p>Content coming soon...</p></div>;
-const Services = () => <div className="pt-32 pb-20 container-custom text-center"><h1 className="text-4xl font-bold mb-4">Services</h1><p>Content coming soon...</p></div>;
-const Clients = () => <div className="pt-32 pb-20 container-custom text-center"><h1 className="text-4xl font-bold mb-4">Our Clients</h1><p>Content coming soon...</p></div>;
-const Contact = () => <div className="pt-32 pb-20 container-custom text-center"><h1 className="text-4xl font-bold mb-4">Contact Us</h1><p>Content coming soon...</p></div>;
 
 function Router() {
   return (
@@ -20,7 +17,6 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/about" component={About} />
       <Route path="/services" component={Services} />
-      <Route path="/clients" component={Clients} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
     </Switch>
