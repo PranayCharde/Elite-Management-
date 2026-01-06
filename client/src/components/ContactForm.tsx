@@ -1,7 +1,6 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { insertInquirySchema } from "@shared/schema";
-import { type InsertInquiry } from "@shared/routes";
+import { z } from "zod";
 import { useContactSubmit } from "@/hooks/use-contact";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,9 +8,19 @@ import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Send, Loader2 } from "lucide-react";
 
+const contactSchema = z.object({
+  name: z.string().min(1, "Name is required"),
+  email: z.string().email("Invalid email address"),
+  phone: z.string().optional(),
+  subject: z.string().optional(),
+  message: z.string().min(1, "Message is required"),
+});
+
+export type ContactFormData = z.infer<typeof contactSchema>;
+
 export function ContactForm() {
-  const form = useForm<InsertInquiry>({
-    resolver: zodResolver(insertInquirySchema),
+  const form = useForm<ContactFormData>({
+    resolver: zodResolver(contactSchema),
     defaultValues: {
       name: "",
       email: "",
@@ -23,7 +32,7 @@ export function ContactForm() {
 
   const mutation = useContactSubmit();
 
-  const onSubmit = (data: InsertInquiry) => {
+  const onSubmit = (data: ContactFormData) => {
     mutation.mutate(data, {
       onSuccess: () => {
         form.reset();

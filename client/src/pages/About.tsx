@@ -30,10 +30,10 @@ const values = [
 export default function About() {
   return (
     <AnimatedPageWrapper>
-      <ParallaxElement className="relative content-center overflow-hidden bg-secondary section-padding">
+      <ParallaxElement className="relative content-center overflow-hidden bg-gradient-to-b from-white to-slate-50 section-padding">
         <div className="absolute inset-0 z-0">
-          <ParallaxElement speed={0.3} className="absolute top-10 right-10 w-72 h-72 bg-accent rounded-full opacity-20 blur-3xl"></ParallaxElement>
-          <ParallaxElement speed={0.5} className="absolute bottom-10 left-10 w-64 h-64 bg-accent rounded-full opacity-20 blur-3xl"></ParallaxElement>
+          <ParallaxElement speed={0.3} className="absolute top-10 right-10 w-72 h-72 bg-accent rounded-full opacity-20 blur-3xl">{null}</ParallaxElement>
+          <ParallaxElement speed={0.5} className="absolute bottom-10 left-10 w-64 h-64 bg-accent rounded-full opacity-20 blur-3xl">{null}</ParallaxElement>
         </div>
 
         <div className="container-custom relative z-10">

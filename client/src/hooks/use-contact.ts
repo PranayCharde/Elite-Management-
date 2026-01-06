@@ -1,28 +1,21 @@
 import { useMutation } from "@tanstack/react-query";
-import { api, type InsertInquiry } from "@shared/routes";
 import { useToast } from "@/hooks/use-toast";
+import { ContactFormData } from "@/components/ContactForm";
 
 export function useContactSubmit() {
   const { toast } = useToast();
   
   return useMutation({
-    mutationFn: async (data: InsertInquiry) => {
-      const validated = api.contact.submit.input.parse(data);
-      const res = await fetch(api.contact.submit.path, {
-        method: api.contact.submit.method,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(validated),
-      });
-
-      if (!res.ok) {
-        if (res.status === 400) {
-          const error = api.contact.submit.responses[400].parse(await res.json());
-          throw new Error(error.message);
-        }
-        throw new Error("Failed to submit inquiry");
-      }
+    mutationFn: async (data: ContactFormData) => {
+      // In frontend-only mode, we'll simulate the API call
+      // In a real application, you would send the data to an actual backend endpoint
+      console.log('Contact form submitted:', data);
       
-      return api.contact.submit.responses[201].parse(await res.json());
+      // Simulate network delay
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      // Return a success response
+      return { message: "Inquiry received (Frontend Only Mode)" };
     },
     onSuccess: () => {
       toast({
@@ -31,7 +24,7 @@ export function useContactSubmit() {
         variant: "default",
       });
     },
-    onError: (error) => {
+    onError: (error: Error) => {
       toast({
         title: "Error",
         description: error.message,
